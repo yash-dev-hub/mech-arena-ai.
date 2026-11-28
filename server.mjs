@@ -56,7 +56,7 @@ app.post("/api/chat", async (req, res) => {
       tools: [{ type: "browser_search" }],
       tool_choice: "auto",
       reasoning_effort: "low",
-      max_completion_tokens: 1200
+      max_completion_tokens: 350
     });
 
     const answer = completion.choices?.[0]?.message?.content?.trim() || "I don't know.";
