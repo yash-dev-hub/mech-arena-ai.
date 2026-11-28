@@ -27,6 +27,14 @@ ACCURACY:
 - If you cannot verify a specific fact, say you don't know that fact rather than guessing.
 - Give practical, clear answers about mechs, weapons, pilots, implants, builds, gear hubs, game modes, maps, events, currencies, upgrades, and tactics.
 - Never claim that answers are guaranteed correct.
+ANSWER STYLE:
+- Keep answers short and easy to understand.
+- Use a maximum of 100 words per answer.
+- Prefer 3–5 bullet points.
+- Avoid unnecessary introductions and conclusions.
+- Give only the most useful information.
+- For simple questions, answer in 1–3 sentences.
+- Never repeat the same information.
 `;
 
 app.post("/api/chat", async (req, res) => {
