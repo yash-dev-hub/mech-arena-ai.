@@ -42,13 +42,20 @@ h1 { text-align: center; color: #48c6ff; }
 .user { color: #8ee6ff; }
 .bot { color: #ffffff; }
 .controls { display: flex; gap: 8px; }
+
 input {
   flex: 1;
   min-width: 0;
   padding: 13px;
   border-radius: 9px;
-  border: 0;
+  border: 2px solid #8ee6ff;
+  background: #eaf8ff;
+  color: #101522;
   font-size: 16px;
+}
+
+input::placeholder {
+  color: #64748b;
 }
 button {
   padding: 12px 18px;
