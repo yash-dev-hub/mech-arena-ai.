@@ -2,103 +2,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Mech Arena AI - Your Ultimate Mech Arena Assistant</title>
-
-<meta name="description" content="Mech Arena AI helps you discover the best mechs, weapons, strategies, tips and guides for Mech Arena.">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MECH ARENA AI</title>
+
+<title>Mech Arena AI - Your Ultimate Mech Arena Assistant</title>
+<meta name="description" content="Mech Arena AI helps you discover the best mechs, weapons, strategies, tips and guides for Mech Arena.">
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101522 url("/mech-arena-bg.jpg") center center / cover fixed no-repeat;
+  min-height: 100vh;
+  background: #000000;
   color: white;
+  font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  min-height: 100vh;
-  padding: 30px 20px;
+  align-items: center;
+  padding: 20px;
 }
+
 .chat {
   width: 100%;
-  max-width: 850px;
-  background: rgba(28, 38, 56, 0.88); backdrop-filter: blur(5px);
-  border-radius: 18px;
-  padding: 22px;
-  box-shadow: 0 10px 35px #0008;
+  max-width: 960px;
+  text-align: center;
 }
-h1 { text-align: center; color: #48c6ff; }
-#messages {
-  height: 350px;
-  overflow-y: auto;
-  background: #111a29;
-  padding: 14px;
-  border-radius: 12px;
-  margin: 18px 0;
+
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 42px;
+  color: #eeeeee;
 }
-.msg { margin: 12px 0; line-height: 1.5; white-space: pre-wrap; }
-.user { color: #8ee6ff; }
-.bot { color: #ffffff; }
-.controls { display: flex; gap: 8px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 65px;
+  padding: 8px 12px 8px 24px;
+  background: #1f1f1f;
+  border: 1px solid #292929;
+  border-radius: 40px;
+}
+
 input {
   flex: 1;
   min-width: 0;
-  height: 42px;
-  padding: 10px 15px;
-  border-radius: 9px;
-  border: 2px solid #8ee6ff;
-  background: #eaf8ff;
-  color: #101522;
-  font-size: 15px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 17px;
+  padding: 0 5px;
 }
 
 input::placeholder {
-  color: #64748b;
+  color: #b5b5b5;
 }
+
 button {
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 9px;
-  background: #00aaff;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #2774df;
   color: white;
+  font-size: 20px;
   font-weight: bold;
   cursor: pointer;
-}
-button:disabled { opacity: .5; }
-  .header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  transition: background 0.2s;
 }
 
-.header img {
-  width: 55px;
-  height: 55px;
-  border-radius: 12px;
+button:hover {
+  background: #438cff;
 }
 
-.header h1 {
-  margin: 0;
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#messages {
+  display: none;
+  text-align: left;
+  height: 350px;
+  overflow-y: auto;
+  padding: 20px;
+  margin-bottom: 22px;
+  background: #111111;
+  border-radius: 15px;
+}
+
+.chat.has-messages {
+  margin-top: 7vh;
+  align-self: flex-start;
+}
+
+.chat.has-messages h1 {
+  display: none;
+}
+
+.chat.has-messages #messages {
+  display: block;
+}
+
+.msg {
+  margin: 14px 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  color: #8ee6ff;
+}
+
+.bot {
+  color: white;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 25px;
+    margin-bottom: 30px;
+  }
+
+  .controls {
+    height: 58px;
+    padding-left: 17px;
+  }
+
+  input {
+    font-size: 15px;
+  }
+
+  button {
+    width: 42px;
+    height: 42px;
+  }
 }
 </style>
 </head>
+
 <body>
-<div class="chat">
-  <div class="header">   <img src="https://www.google.com/s2/favicons?domain=mecharena.com&sz=128"        alt="Mech Arena Logo">   <h1>MECH ARENA AI</h1> </div>
-  <p style="text-align:center">Your Mech Arena assistant</p>
-  <div id="messages">
-    <div class="msg bot">Welcome, pilot! Ask me anything about Mech Arena.</div>
-  </div>
+
+<div class="chat" id="chat">
+
+  <h1>Where should we begin?</h1>
+
+  <div id="messages"></div>
+
   <div class="controls">
-    <input id="question" placeholder="Ask about Mech Arena..." maxlength="2000">
-    <button id="send">SEND</button>
+    <input
+      id="question"
+      placeholder="Ask Mech Arena AI..."
+      maxlength="2000"
+      autocomplete="off"
+    >
+
+    <button id="send" title="Send message">↑</button>
   </div>
+
 </div>
 
 <script>
+const chat = document.getElementById("chat");
 const messages = document.getElementById("messages");
 const question = document.getElementById("question");
 const send = document.getElementById("send");
@@ -113,9 +188,13 @@ function addMessage(text, type) {
 
 async function ask() {
   const message = question.value.trim();
+
   if (!message || send.disabled) return;
 
+  chat.classList.add("has-messages");
+
   addMessage("You: " + message, "user");
+
   question.value = "";
   send.disabled = true;
   send.textContent = "...";
@@ -123,25 +202,37 @@ async function ask() {
   try {
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({ message })
     });
 
     const data = await response.json();
-    addMessage("AI: " + (data.answer || data.error || "I don't know."), "bot");
+
+    addMessage(
+      "AI: " + (data.answer || data.error || "I don't know."),
+      "bot"
+    );
+
   } catch (error) {
-    addMessage("Connection error. Please try again.", "bot");
+    addMessage(
+      "Connection error. Please try again.",
+      "bot"
+    );
   }
 
   send.disabled = false;
-  send.textContent = "SEND";
+  send.textContent = "↑";
   question.focus();
 }
 
 send.addEventListener("click", ask);
+
 question.addEventListener("keydown", e => {
   if (e.key === "Enter") ask();
 });
 </script>
+
 </body>
 </html>
